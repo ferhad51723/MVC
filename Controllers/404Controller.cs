@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebAppMVC.Controllers
 {
-    public class ErrorController : Controller
+    public class NotFoundController : Controller
     {
         public IActionResult Index()
-    {
-        return View();
-    }
+        {
+            return View();
+        }
 
-}
+    }
 }

@@ -1,17 +1,26 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.EntityFrameworkCore;
+using WebAppMVC.Data;
 
 namespace WebAppMVC.Controllers
 {
     public class HomeController : Controller
-{
-    public IActionResult Index()
     {
-        return View();
-    }
+        private readonly Pronia _context;
 
-}
+        public HomeController(Pronia context)
+        {
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var sliders = await _context.Sliders.ToListAsync();
+
+            return View(sliders);
+        }
+    }
 }
 
 
