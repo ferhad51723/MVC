@@ -1,24 +1,21 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WebAppMVC.Data;
+using WebAppMvc.Services.IServices;
 
-namespace WebAppMVC.Controllers
+namespace WebAppMvc.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly Pronia _context;
-
-        public HomeController(Pronia context)
+        private readonly IProductService _service;
+        public HomeController(IProductService service)
         {
-            _context = context;
+            _service = service;
         }
-
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var sliders = await _context.Sliders.ToListAsync();
-
-            return View(sliders);
+            var sliderProducts = _service.GetLastFiveProducts();
+            return View(sliderProducts);
         }
     }
 }

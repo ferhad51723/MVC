@@ -1,18 +1,19 @@
-﻿@model List<Slider>
+﻿@using WebAppMvc.Models;
+@model IEnumerable<Product>;
 
 @{
-  ViewData["Title"] = "Home Page";
+  ViewData["Title"] = "Home";
 }
 
 @section css{
-  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="assets/css/font-awesome.min.css" />
-  <link rel="stylesheet" href="assets/css/Pe-icon-7-stroke.css" />
-  <link rel="stylesheet" href="assets/css/animate.min.css" />
-  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="assets/css/nice-select.css" />
-  <link rel="stylesheet" href="assets/css/magnific-popup.min.css" />
-  <link rel="stylesheet" href="assets/css/ion.rangeSlider.min.css" />
+  <link rel="stylesheet" href="~/assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="~/assets/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="~/assets/css/Pe-icon-7-stroke.css" />
+  <link rel="stylesheet" href="~/assets/css/animate.min.css" />
+  <link rel="stylesheet" href="~/assets/css/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="~/assets/css/nice-select.css" />
+  <link rel="stylesheet" href="~/assets/css/magnific-popup.min.css" />
+  <link rel="stylesheet" href="~/assets/css/ion.rangeSlider.min.css" />
 }
 
 
@@ -23,16 +24,16 @@
       @foreach(var item in Model) 
       {
         <div class="swiper-slide animation-style-01">
-          <div class="slide-inner style-1 bg-height" data-bg-image="assets/images/slider/bg/1-1.jpg">
+          <div class="slide-inner style-1 bg-height" data-bg-image="~/assets/images/slider/bg/1-1.jpg">
             <div class="container">
               <div class="row">
                 <div class="col-lg-6 order-2 order-lg-1 align-self-center">
                   <div class="slide-content text-black">
                     <span class="offer">65% Off</span>
-                    <h2 class="title">@item.Title</h2> <p class="short-desc">
+                    <h2 class="title"></h2> <p class="short-desc">
                       @item.Description </p>
                     <div class="btn-wrap">
-                      <a class="btn btn-custom-size xl-size btn-pronia-primary" href="shop.html">Discover Now</a>
+                      <a class="btn btn-custom-size xl-size btn-pronia-primary" asp-controller="Shop" asp-action="Index">Discover Now</a>
                     </div>
                   </div>
                 </div>
@@ -41,7 +42,7 @@
                   <div class="inner-img">
                     <div class="scene fill">
                       <div class="expand-width" data-depth="0.2">
-                        <img src="~/@item.ImageUrl" alt="@item.Title" />
+                        <img src="~/@item.ImageUrl" alt="" />
                       </div>
                     </div>
                   </div>
@@ -67,7 +68,7 @@
         <div class="col-lg-4 col-md-6">
           <div class="shipping-item">
             <div class="shipping-img">
-              <img src="assets/images/website-images//car.png" alt="Shipping Icon" />
+              <img src="~/assets/images/website-images//car.png" alt="Shipping Icon" />
             </div>
             <div class="shipping-content">
               <h2 class="title">Free Shipping</h2>
@@ -78,7 +79,7 @@
         <div class="col-lg-4 col-md-6 mt-4 mt-md-0">
           <div class="shipping-item">
             <div class="shipping-img">
-              <img src="assets/images/website-images//card.png" alt="Shipping Icon" />
+              <img src="~/assets/images/website-images//card.png" alt="Shipping Icon" />
             </div>
             <div class="shipping-content">
               <h2 class="title">Safe Payment</h2>
@@ -89,7 +90,7 @@
         <div class="col-lg-4 col-md-6 mt-4 mt-lg-0">
           <div class="shipping-item">
             <div class="shipping-img">
-              <img src="assets/images/website-images//service.png" alt="Shipping Icon" />
+              <img src="~/assets/images/website-images//service.png" alt="Shipping Icon" />
             </div>
             <div class="shipping-content">
               <h2 class="title">Best Services</h2>
@@ -137,29 +138,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-1-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-1-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-2-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-2-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -169,7 +170,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">American Marigold</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">American Marigold</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$23.45</span>
                     </div>
@@ -188,29 +189,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-2-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-2-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-3-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-3-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -220,7 +221,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Black Eyed Susan</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Black Eyed Susan</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$25.45</span>
                     </div>
@@ -239,29 +240,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-3-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-3-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-4-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-4-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -271,7 +272,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Bleeding Heart</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Bleeding Heart</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$30.45</span>
                     </div>
@@ -290,29 +291,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-4-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-4-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-5-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-5-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -322,7 +323,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Bloody Cranesbill</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Bloody Cranesbill</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$45.00</span>
                     </div>
@@ -341,29 +342,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-5-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-5-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-6-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-6-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -373,7 +374,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Butterfly Weed</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Butterfly Weed</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$50.45</span>
                     </div>
@@ -392,29 +393,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-6-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-6-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-7-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-7-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -424,7 +425,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Common Yarrow</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Common Yarrow</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$65.00</span>
                     </div>
@@ -443,29 +444,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-7-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-7-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-8-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-8-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -475,7 +476,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Doublefile Viburnum</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Doublefile Viburnum</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$67.45</span>
                     </div>
@@ -494,29 +495,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-8-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-8-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-1-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-1-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -526,7 +527,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Feather Reed Grass</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Feather Reed Grass</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$20.00</span>
                     </div>
@@ -549,29 +550,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-5-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-5-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-6-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-6-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -581,7 +582,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Butterfly Weed</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Butterfly Weed</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$50.45</span>
                     </div>
@@ -600,29 +601,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-6-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-6-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-7-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-7-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -632,7 +633,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Common Yarrow</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Common Yarrow</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$65.00</span>
                     </div>
@@ -651,29 +652,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-7-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-7-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-8-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-8-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -683,7 +684,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Doublefile Viburnum</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Doublefile Viburnum</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$67.45</span>
                     </div>
@@ -702,29 +703,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-8-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-8-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-1-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-1-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -734,7 +735,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Feather Reed Grass</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Feather Reed Grass</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$20.00</span>
                     </div>
@@ -753,29 +754,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-1-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-1-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-2-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-2-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -785,7 +786,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">American Marigold</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">American Marigold</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$23.45</span>
                     </div>
@@ -804,29 +805,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-2-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-2-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-3-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-3-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -836,7 +837,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Black Eyed Susan</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Black Eyed Susan</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$25.45</span>
                     </div>
@@ -855,29 +856,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-3-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-3-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-4-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-4-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -887,7 +888,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Bleeding Heart</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Bleeding Heart</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$30.45</span>
                     </div>
@@ -906,29 +907,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-4-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-4-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-5-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-5-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WishList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -938,7 +939,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Bloody Cranesbill</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Bloody Cranesbill</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$45.00</span>
                     </div>
@@ -961,29 +962,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-7-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-7-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-8-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-8-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -993,7 +994,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Doublefile Viburnum</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Doublefile Viburnum</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$67.45</span>
                     </div>
@@ -1012,29 +1013,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-8-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-8-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-1-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-1-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1044,7 +1045,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Feather Reed Grass</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Feather Reed Grass</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$20.00</span>
                     </div>
@@ -1063,29 +1064,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-1-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-1-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-2-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-2-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1095,7 +1096,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">American Marigold</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">American Marigold</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$23.45</span>
                     </div>
@@ -1114,29 +1115,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-2-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-2-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-3-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-3-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1146,7 +1147,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Black Eyed Susan</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Black Eyed Susan</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$25.45</span>
                     </div>
@@ -1165,29 +1166,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-5-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-5-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-6-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-6-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1197,7 +1198,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Butterfly Weed</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Butterfly Weed</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$50.45</span>
                     </div>
@@ -1216,29 +1217,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-6-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-6-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-7-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-7-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1248,7 +1249,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Common Yarrow</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Common Yarrow</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$65.00</span>
                     </div>
@@ -1267,29 +1268,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-3-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-3-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-4-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-4-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1299,7 +1300,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Bleeding Heart</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Bleeding Heart</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$30.45</span>
                     </div>
@@ -1318,29 +1319,29 @@
               <div class="col-xl-3 col-md-4 col-sm-6 pt-4">
                 <div class="product-item">
                   <div class="product-img">
-                    <a href="shop.html">
-                      <img class="primary-img" src="assets/images/website-images//1-4-270x300.jpg"
+                    <a asp-controller="Shop" asp-action="Index">
+                      <img class="primary-img" src="~/assets/images/website-images//1-4-270x300.jpg"
                         alt="Product Images" />
-                      <img class="secondary-img" src="assets/images/website-images//1-5-270x300.jpg"
+                      <img class="secondary-img" src="~/assets/images/website-images//1-5-270x300.jpg"
                         alt="Product Images" />
                     </a>
                     <div class="product-add-action">
                       <ul>
                         <li>
-                          <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                          <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-like"></i>
                           </a>
                         </li>
                         <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                          <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                          <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                             data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                             <i class="pe-7s-look"></i>
                           </a>
                         </li>
                         <li>
-                          <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                          <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                             data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                             data-tippy-theme="sharpborder">
                             <i class="pe-7s-cart"></i>
@@ -1350,7 +1351,7 @@
                     </div>
                   </div>
                   <div class="product-content">
-                    <a class="product-name" href="shop.html">Bloody Cranesbill</a>
+                    <a class="product-name" asp-controller="Shop" asp-action="Index">Bloody Cranesbill</a>
                     <div class="price-box pb-1">
                       <span class="new-price">$45.00</span>
                     </div>
@@ -1382,7 +1383,7 @@
       <div class="col-lg-8">
         <div class="banner-item img-hover-effect">
           <div class="banner-img">
-            <img src="assets/images/website-images//1-1-770x300.jpg" alt="Banner Image" />
+            <img src="~/assets/images/website-images//1-1-770x300.jpg" alt="Banner Image" />
           </div>
           <div class="banner-content text-position-left">
             <span class="collection">Collection Of Cactus</span>
@@ -1391,7 +1392,7 @@
               Plant
             </h3>
             <div class="button-wrap">
-              <a class="btn btn-custom-size btn-pronia-primary" href="shop.html">Shop Now</a>
+              <a class="btn btn-custom-size btn-pronia-primary" asp-controller="Shop" asp-action="Index">Shop Now</a>
             </div>
           </div>
         </div>
@@ -1399,13 +1400,13 @@
       <div class="col-lg-4 col-md-6">
         <div class="banner-item img-hover-effect">
           <div class="banner-img">
-            <img src="assets/images/website-images//1-2-370x300.jpg" alt="Banner Image" />
+            <img src="~/assets/images/website-images//1-2-370x300.jpg" alt="Banner Image" />
           </div>
           <div class="banner-content text-position-center">
             <span class="collection">New Collection</span>
             <h3 class="title">Plant Port</h3>
             <div class="button-wrap">
-              <a class="btn btn-custom-size lg-size btn-pronia-primary" href="shop.html">Shop Now</a>
+              <a class="btn btn-custom-size lg-size btn-pronia-primary" asp-controller="Shop" asp-action="Index">Shop Now</a>
             </div>
           </div>
         </div>
@@ -1413,13 +1414,13 @@
       <div class="col-lg-4 col-md-6">
         <div class="banner-item img-hover-effect">
           <div class="banner-img">
-            <img src="assets/images/website-images//1-3-370x300.jpg" alt="Banner Image" />
+            <img src="~/assets/images/website-images//1-3-370x300.jpg" alt="Banner Image" />
           </div>
           <div class="banner-content text-position-center">
             <span class="collection">New Collection</span>
             <h3 class="title">Plant Port</h3>
             <div class="button-wrap">
-              <a class="btn btn-custom-size lg-size btn-pronia-primary" href="shop.html">Shop Now</a>
+              <a class="btn btn-custom-size lg-size btn-pronia-primary" asp-controller="Shop" asp-action="Index">Shop Now</a>
             </div>
           </div>
         </div>
@@ -1427,7 +1428,7 @@
       <div class="col-lg-8">
         <div class="banner-item img-hover-effect">
           <div class="banner-img">
-            <img src="assets/images/website-images//1-4-770x300.jpg" alt="Banner Image" />
+            <img src="~/assets/images/website-images//1-4-770x300.jpg" alt="Banner Image" />
           </div>
           <div class="banner-content text-position-left">
             <span class="collection">Collection Of Cactus</span>
@@ -1436,7 +1437,7 @@
               Plant
             </h3>
             <div class="button-wrap">
-              <a class="btn btn-custom-size lg-size btn-pronia-primary" href="shop.html">Shop Now</a>
+              <a class="btn btn-custom-size lg-size btn-pronia-primary" asp-controller="Shop" asp-action="Index">Shop Now</a>
             </div>
           </div>
         </div>
@@ -1462,28 +1463,28 @@
           <div class="swiper-wrapper">
             <div class="swiper-slide product-item">
               <div class="product-img">
-                <a href="shop.html">
-                  <img class="primary-img" src="assets/images/website-images//1-9-270x300.jpg" alt="Product Images" />
-                  <img class="secondary-img" src="assets/images/website-images//1-10-270x300.jpg"
+                <a asp-controller="Shop" asp-action="Index">
+                  <img class="primary-img" src="~/assets/images/website-images//1-9-270x300.jpg" alt="Product Images" />
+                  <img class="secondary-img" src="~/assets/images/website-images//1-10-270x300.jpg"
                     alt="Product Images" />
                 </a>
                 <div class="product-add-action">
                   <ul>
                     <li>
-                      <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                      <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-like"></i>
                       </a>
                     </li>
                     <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                      <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                      <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                         data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                         <i class="pe-7s-look"></i>
                       </a>
                     </li>
                     <li>
-                      <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                      <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-cart"></i>
@@ -1493,7 +1494,7 @@
                 </div>
               </div>
               <div class="product-content">
-                <a class="product-name" href="shop.html">American Marigold</a>
+                <a class="product-name" asp-controller="Shop" asp-action="Index">American Marigold</a>
                 <div class="price-box pb-1">
                   <span class="new-price">$23.45</span>
                 </div>
@@ -1510,28 +1511,28 @@
             </div>
             <div class="swiper-slide product-item">
               <div class="product-img">
-                <a href="shop.html">
-                  <img class="primary-img" src="assets/images/website-images//1-10-270x300.jpg" alt="Product Images" />
-                  <img class="secondary-img" src="assets/images/website-images//1-11-270x300.jpg"
+                <a asp-controller="Shop" asp-action="Index">
+                  <img class="primary-img" src="~/assets/images/website-images//1-10-270x300.jpg" alt="Product Images" />
+                  <img class="secondary-img" src="~/assets/images/website-images//1-11-270x300.jpg"
                     alt="Product Images" />
                 </a>
                 <div class="product-add-action">
                   <ul>
                     <li>
-                      <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                      <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-like"></i>
                       </a>
                     </li>
                     <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                      <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                      <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                         data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                         <i class="pe-7s-look"></i>
                       </a>
                     </li>
                     <li>
-                      <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                      <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-cart"></i>
@@ -1541,7 +1542,7 @@
                 </div>
               </div>
               <div class="product-content">
-                <a class="product-name" href="shop.html">Black Eyed Susan</a>
+                <a class="product-name" asp-controller="Shop" asp-action="Index">Black Eyed Susan</a>
                 <div class="price-box pb-1">
                   <span class="new-price">$25.45</span>
                 </div>
@@ -1558,27 +1559,27 @@
             </div>
             <div class="swiper-slide product-item">
               <div class="product-img">
-                <a href="shop.html">
-                  <img class="primary-img" src="assets/images/website-images//1-11-270x300.jpg" alt="Product Images" />
-                  <img class="secondary-img" src="assets/images/website-images//1-4-270x300.jpg" alt="Product Images" />
+                <a asp-controller="Shop" asp-action="Index">
+                  <img class="primary-img" src="~/assets/images/website-images//1-11-270x300.jpg" alt="Product Images" />
+                  <img class="secondary-img" src="~/assets/images/website-images//1-4-270x300.jpg" alt="Product Images" />
                 </a>
                 <div class="product-add-action">
                   <ul>
                     <li>
-                      <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                      <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-like"></i>
                       </a>
                     </li>
                     <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                      <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                      <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                         data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                         <i class="pe-7s-look"></i>
                       </a>
                     </li>
                     <li>
-                      <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                      <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-cart"></i>
@@ -1588,7 +1589,7 @@
                 </div>
               </div>
               <div class="product-content">
-                <a class="product-name" href="shop.html">Bleeding Heart</a>
+                <a class="product-name" asp-controller="Shop" asp-action="Index">Bleeding Heart</a>
                 <div class="price-box pb-1">
                   <span class="new-price">$30.45</span>
                 </div>
@@ -1605,27 +1606,27 @@
             </div>
             <div class="swiper-slide product-item">
               <div class="product-img">
-                <a href="shop.html">
-                  <img class="primary-img" src="assets/images/website-images//1-7-270x300.jpg" alt="Product Images" />
-                  <img class="secondary-img" src="assets/images/website-images//1-8-270x300.jpg" alt="Product Images" />
+                <a asp-controller="Shop" asp-action="Index">
+                  <img class="primary-img" src="~/assets/images/website-images//1-7-270x300.jpg" alt="Product Images" />
+                  <img class="secondary-img" src="~/assets/images/website-images//1-8-270x300.jpg" alt="Product Images" />
                 </a>
                 <div class="product-add-action">
                   <ul>
                     <li>
-                      <a href="wishlist.html" data-tippy="Add to wishlist" data-tippy-inertia="true"
+                      <a asp-controller="WhisList" asp-action="Index" data-tippy="Add to wishlist" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-like"></i>
                       </a>
                     </li>
                     <li class="quuickview-btn" data-bs-toggle="modal" data-bs-target="#quickModal">
-                      <a href="#" data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
+                      <a  data-tippy="Quickview" data-tippy-inertia="true" data-tippy-animation="shift-away"
                         data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder">
                         <i class="pe-7s-look"></i>
                       </a>
                     </li>
                     <li>
-                      <a href="cart.html" data-tippy="Add to cart" data-tippy-inertia="true"
+                      <a href="cart" data-tippy="Add to cart" data-tippy-inertia="true"
                         data-tippy-animation="shift-away" data-tippy-delay="50" data-tippy-arrow="true"
                         data-tippy-theme="sharpborder">
                         <i class="pe-7s-cart"></i>
@@ -1635,7 +1636,7 @@
                 </div>
               </div>
               <div class="product-content">
-                <a class="product-name" href="shop.html">Bloody Cranesbill</a>
+                <a class="product-name" asp-controller="Shop" asp-action="Index">Bloody Cranesbill</a>
                 <div class="price-box pb-1">
                   <span class="new-price">$45.00</span>
                 </div>
@@ -1661,7 +1662,7 @@
 <!-- Begin Testimonial Area -->
 <div class="testimonial-area section-space-top-90 section-space-bottom-95">
   <div class="container-fluid">
-    <div class="testimonial-bg" data-bg-image="assets/images/testimonial/bg/1-1-1820x443.jpg">
+    <div class="testimonial-bg" data-bg-image="~/assets/images/testimonial/bg/1-1-1820x443.jpg">
       <div class="section-title-wrap">
         <h2 class="section-title">What Say Client</h2>
         <p class="section-desc mb-0">
@@ -1677,7 +1678,7 @@
             <div class="user-info mb-3">
               <div class="user-shape-wrap">
                 <div class="user-img">
-                  <img src="assets/images/website-images//1--1rnu4p.png" alt="User Image" />
+                  <img src="~/assets/images/website-images//1--1rnu4p.png" alt="User Image" />
                 </div>
               </div>
               <div class="user-content text-charcoal">
@@ -1694,7 +1695,7 @@
             <div class="user-info mb-3">
               <div class="user-shape-wrap">
                 <div class="user-img">
-                  <img src="assets/images/website-images//2.png" alt="User Image" />
+                  <img src="~/assets/images/website-images//2.png" alt="User Image" />
                 </div>
               </div>
               <div class="user-content text-charcoal">
@@ -1711,7 +1712,7 @@
             <div class="user-info mb-3">
               <div class="user-shape-wrap">
                 <div class="user-img">
-                  <img src="assets/images/website-images//3.png" alt="User Image" />
+                  <img src="~/assets/images/website-images//3.png" alt="User Image" />
                 </div>
               </div>
               <div class="user-content text-charcoal">
@@ -1736,34 +1737,34 @@
 <!-- Begin Brand Area -->
 <div class="brand-area section-space-bottom-100">
   <div class="container">
-    <div class="brand-bg" data-bg-image="assets/images/website-images//1-1170x300.jpg">
+    <div class="brand-bg" data-bg-image="~/assets/images/website-images//1-1170x300.jpg">
       <div class="row">
         <div class="col-lg-12">
           <div class="swiper-container brand-slider">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <a class="brand-item" href="#">
-                  <img src="assets/images/website-images//1-1.png" alt="Brand Image" />
+                <a class="brand-item" >
+                  <img src="~/assets/images/website-images//1-1.png" alt="Brand Image" />
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="brand-item" href="#">
-                  <img src="assets/images/website-images//1-2.png" alt="Brand Image" />
+                <a class="brand-item" >
+                  <img src="~/assets/images/website-images//1-2.png" alt="Brand Image" />
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="brand-item" href="#">
-                  <img src="assets/images/website-images//1-3.png" alt="Brand Image" />
+                <a class="brand-item" >
+                  <img src="~/assets/images/website-images//1-3.png" alt="Brand Image" />
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="brand-item" href="#">
-                  <img src="assets/images/website-images//1-4.png" alt="Brand Image" />
+                <a class="brand-item" >
+                  <img src="~/assets/images/website-images//1-4.png" alt="Brand Image" />
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="brand-item" href="#">
-                  <img src="assets/images/website-images//1-5.png" alt="Brand Image" />
+                <a class="brand-item" >
+                  <img src="~/assets/images/website-images//1-5.png" alt="Brand Image" />
                 </a>
               </div>
             </div>
@@ -1795,13 +1796,13 @@
                   <div class="blog-meta">
                     <ul>
                       <li class="author">
-                        <a href="#">By: Admin</a>
+                        <a >By: Admin</a>
                       </li>
                       <li class="date">24 April 2021</li>
                     </ul>
                   </div>
                   <h2 class="title">
-                    <a href="blog.html">There Many Variations</a>
+                    <a href="blog">There Many Variations</a>
                   </h2>
                   <p class="short-desc mb-7">
                     Lorem ipsum dolor sit amet, consecteturl adipisl elit,
@@ -1810,11 +1811,11 @@
                   </p>
                 </div>
                 <div class="blog-img img-hover-effect">
-                  <a href="blog.html">
-                    <img class="img-full" src="assets/images/website-images/1-1-310x220.jpg" alt="Blog Image" />
+                  <a href="blog">
+                    <img class="img-full" src="~/assets/images/website-images/1-1-310x220.jpg" alt="Blog Image" />
                   </a>
                   <div class="inner-btn-wrap">
-                    <a class="inner-btn" href="blog.html">
+                    <a class="inner-btn" href="blog">
                       <i class="pe-7s-link"></i>
                     </a>
                   </div>
@@ -1827,13 +1828,13 @@
                   <div class="blog-meta">
                     <ul>
                       <li class="author">
-                        <a href="#">By: Admin</a>
+                        <a >By: Admin</a>
                       </li>
                       <li class="date">24 April 2021</li>
                     </ul>
                   </div>
                   <h2 class="title">
-                    <a href="blog.html">Maecenas Laoreet Massa</a>
+                    <a href="blog">Maecenas Laoreet Massa</a>
                   </h2>
                   <p class="short-desc mb-7">
                     Lorem ipsum dolor sit amet, consecteturl adipisl elit,
@@ -1842,11 +1843,11 @@
                   </p>
                 </div>
                 <div class="blog-img img-hover-effect">
-                  <a href="blog.html">
-                    <img class="img-full" src="assets/images/website-images/1-2-310x220.jpg" alt="Blog Image" />
+                  <a href="blog">
+                    <img class="img-full" src="~/assets/images/website-images/1-2-310x220.jpg" alt="Blog Image" />
                   </a>
                   <div class="inner-btn-wrap">
-                    <a class="inner-btn" href="blog.html">
+                    <a class="inner-btn" href="blog">
                       <i class="pe-7s-link"></i>
                     </a>
                   </div>
@@ -1859,13 +1860,13 @@
                   <div class="blog-meta">
                     <ul>
                       <li class="author">
-                        <a href="#">By: Admin</a>
+                        <a >By: Admin</a>
                       </li>
                       <li class="date">24 April 2021</li>
                     </ul>
                   </div>
                   <h2 class="title">
-                    <a href="blog.html">Aenean Vulputate Lorem</a>
+                    <a href="blog">Aenean Vulputate Lorem</a>
                   </h2>
                   <p class="short-desc mb-7">
                     Lorem ipsum dolor sit amet, consecteturl adipisl elit,
@@ -1874,11 +1875,11 @@
                   </p>
                 </div>
                 <div class="blog-img img-hover-effect">
-                  <a href="blog.html">
-                    <img class="img-full" src="assets/images/website-images/1-3-310x220.jpg" alt="Blog Image" />
+                  <a href="blog">
+                    <img class="img-full" src="~/assets/images/website-images/1-3-310x220.jpg" alt="Blog Image" />
                   </a>
                   <div class="inner-btn-wrap">
-                    <a class="inner-btn" href="blog.html">
+                    <a class="inner-btn" href="blog">
                       <i class="pe-7s-link"></i>
                     </a>
                   </div>

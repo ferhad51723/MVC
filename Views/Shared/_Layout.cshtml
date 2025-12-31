@@ -9,12 +9,12 @@
   <meta name="description"
     content="Pronia plant store bootstrap 5 template is an awesome website template for any home plant shop." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="~/assets/images/favicon.ico" />
   @await RenderSectionAsync("css", required: false)
 
   
 
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="~/assets/css/style.css" />
 </head>
 
 <body>
@@ -77,8 +77,8 @@
                   <a href="tel://+00-123-456-789">+00 123 456 789</a>
                 </div>
 
-                <a href="index.html" class="header-logo">
-                  <img src="assets/images/logo/dark.png" alt="Header Logo" />
+                <a asp-controller="Home" asp-action="Index" class="header-logo">
+                  <img src="~/assets/images/logo/dark.png" alt="Header Logo" />
                 </a>
 
                 <div class="header-right">
@@ -134,10 +134,10 @@
                 <nav class="main-nav">
                   <ul>
                     <li class="drop-holder">
-                      <a href="index.html">Home</a>
+                      <a asp-controller="Home" asp-action="Index">Home</a>
                       <ul class="drop-menu">
                         <li>
-                          <a href="index.html">Home One</a>
+                          <a asp-controller="Home" asp-action="Index">Home One</a>
                         </li>
                         <li>
                           <a href="index-2.html">Home Two</a>
@@ -145,13 +145,13 @@
                       </ul>
                     </li>
                     <li class="megamenu-holder">
-                      <a href="shop.html">Shop</a>
+                      <a asp-controller="Shop" asp-action="Index">Shop</a>
                       <ul class="drop-menu megamenu">
                         <li>
                           <span class="title">Shop Layout</span>
                           <ul>
                             <li>
-                              <a href="shop.html">Shop Default</a>
+                              <a asp-controller="Shop" asp-action="Index">Shop Default</a>
                             </li>
                             <li>
                               <a href="shop-grid-fullwidth.html">Shop Grid Fullwidth</a>
@@ -219,7 +219,7 @@
                       </ul>
                     </li>
                     <li class="drop-holder">
-                      <a href="blog.html">Blog</a>
+                      <a asp-controller="Blog" asp-action="Index">Blog</a>
                       <ul class="drop-menu">
                         <li>
                           <a href="blog-listview.html">Blog List View</a>
@@ -239,7 +239,7 @@
                           <a href="faq.html">FAQ</a>
                         </li>
                         <li>
-                          <a href="404.html">Error 404</a>
+                          <a asp-controller="NotFound" asp-action="Index">Error 404</a>
                         </li>
                       </ul>
                     </li>
@@ -258,8 +258,8 @@
           <div class="header-nav position-relative">
             <div class="row align-items-center">
               <div class="col-lg-3 col-6">
-                <a href="index.html" class="header-logo">
-                  <img src="assets/images/logo/dark.png" alt="Header Logo" />
+                <a asp-controller="Home" asp-action="Index" class="header-logo">
+                  <img src="~/assets/images/logo/dark.png" alt="Header Logo" />
                 </a>
               </div>
               <div class="col-lg-6 d-none d-lg-block">
@@ -267,10 +267,10 @@
                   <nav class="main-nav">
                     <ul>
                       <li class="drop-holder">
-                        <a href="index.html">Home</a>
+                        <a asp-controller="Home" asp-action="Index">Home</a>
                         <ul class="drop-menu">
                           <li>
-                            <a href="index.html">Home One</a>
+                            <a asp-controller="Home" asp-action="Index">Home One</a>
                           </li>
                           <li>
                             <a href="index-2.html">Home Two</a>
@@ -278,13 +278,13 @@
                         </ul>
                       </li>
                       <li class="megamenu-holder">
-                        <a href="shop.html">Shop</a>
+                        <a asp-controller="Shop" asp-action="Index">Shop</a>
                         <ul class="drop-menu megamenu">
                           <li>
                             <span class="title">Shop Layout</span>
                             <ul>
                               <li>
-                                <a href="shop.html">Shop Default</a>
+                                <a asp-controller="Shop" asp-action="Index">Shop Default</a>
                               </li>
                               <li>
                                 <a href="shop-grid-fullwidth.html">Shop Grid Fullwidth</a>
@@ -352,7 +352,7 @@
                         </ul>
                       </li>
                       <li class="drop-holder">
-                        <a href="blog.html">Blog</a>
+                        <a asp-controller="Blog" asp-action="Index">Blog</a>
                         <ul class="drop-menu">
                           <li>
                             <a href="blog-listview.html">Blog List View</a>
@@ -372,7 +372,7 @@
                             <a href="faq.html">FAQ</a>
                           </li>
                           <li>
-                            <a href="404.html">Error 404</a>
+                            <a asp-controller="NotFound" asp-action="Index">Error 404</a>
                           </li>
                         </ul>
                       </li>
@@ -494,7 +494,7 @@
                     </a>
                     <ul class="sub-menu">
                       <li>
-                        <a href="index.html">
+                        <a asp-controller="Home" asp-action="Index">
                           <span class="mm-text">Home One</span>
                         </a>
                       </li>
@@ -520,7 +520,7 @@
                         </a>
                         <ul class="sub-menu">
                           <li>
-                            <a href="shop.html">
+                            <a asp-controller="Shop" asp-action="Index">
                               <span class="mm-text">Shop Default</span>
                             </a>
                           </li>
@@ -646,7 +646,7 @@
                         </a>
                         <ul class="sub-menu">
                           <li>
-                            <a href="blog.html">
+                            <a asp-controller="Blog" asp-action="Index">
                               <span class="mm-text">Blog Default</span>
                             </a>
                           </li>
@@ -678,7 +678,7 @@
                         </a>
                       </li>
                       <li>
-                        <a href="404.html">
+                        <a asp-controller="NotFound" asp-action="Index">
                           <span class="mm-text">Error 404</span>
                         </a>
                       </li>
@@ -735,7 +735,7 @@
                     data-tippy-inertia="true" data-tippy-animation="shift-away" data-tippy-delay="50"
                     data-tippy-arrow="true" data-tippy-theme="sharpborder"></i></a>
                 <a href="single-product-variable.html" class="product-item_img">
-                  <img class="img-full" src="assets/images/product/small-size/2-1-70x78.png" alt="Product Image" />
+                  <img class="img-full" src="~/assets/images/product/small-size/2-1-70x78.png" alt="Product Image" />
                 </a>
                 <div class="product-item_content">
                   <a class="product-item_title" href="single-product-variable.html">American Marigold</a>
@@ -747,7 +747,7 @@
                     data-tippy-inertia="true" data-tippy-animation="shift-away" data-tippy-delay="50"
                     data-tippy-arrow="true" data-tippy-theme="sharpborder"></i></a>
                 <a href="single-product-variable.html" class="product-item_img">
-                  <img class="img-full" src="assets/images/product/small-size/2-2-70x78.png" alt="Product Image" />
+                  <img class="img-full" src="~/assets/images/product/small-size/2-2-70x78.png" alt="Product Image" />
                 </a>
                 <div class="product-item_content">
                   <a class="product-item_title" href="single-product-variable.html">Black Eyed Susan</a>
@@ -760,7 +760,7 @@
                     data-tippy-delay="50" data-tippy-arrow="true" data-tippy-theme="sharpborder"></i>
                 </a>
                 <a href="single-product-variable.html" class="product-item_img">
-                  <img class="img-full" src="assets/images/product/small-size/2-3-70x78.png" alt="Product Image" />
+                  <img class="img-full" src="~/assets/images/product/small-size/2-3-70x78.png" alt="Product Image" />
                 </a>
                 <div class="product-item_content">
                   <a class="product-item_title" href="single-product-variable.html">Bleeding Heart</a>
@@ -784,15 +784,15 @@
 
     @RenderBody()
 
-    <div class="footer-area" data-bg-image="assets/images/footer/bg/1-1920x465.jpg">
+    <div class="footer-area" data-bg-image="~/assets/images/footer/bg/1-1920x465.jpg">
       <div class="footer-top section-space-top-100 pb-60">
         <div class="container">
           <div class="row">
             <div class="col-lg-3">
               <div class="footer-widget-item">
                 <div class="footer-widget-logo">
-                  <a href="index.html">
-                    <img src="assets/images/logo/dark.png" alt="Logo" />
+                  <a asp-controller="Home" asp-action="Index">
+                    <img src="~/assets/images/logo/dark.png" alt="Logo" />
                   </a>
                 </div>
                 <p class="footer-widget-desc">
@@ -909,7 +909,7 @@
               </div>
               <div class="payment-method">
                 <a href="#">
-                  <img src="assets/images/website-images/1.png" alt="Payment Method" />
+                  <img src="~/assets/images/website-images/1.png" alt="Payment Method" />
                 </a>
               </div>
             </div>
@@ -932,27 +932,27 @@
       </div>
     </div>
 
-    <a class="scroll-to-top" href="">
+    <a class="scroll-to-top">
       <i class="fa fa-angle-double-up"></i>
     </a>
   </div>
 
-  <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
-  <script src="assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
-  <script src="assets/js/vendor/jquery.waypoints.js"></script>
-  <script src="assets/js/vendor/modernizr-3.11.2.min.js"></script>
-  <script src="assets/js/plugins/wow.min.js"></script>
-  <script src="assets/js/plugins/swiper-bundle.min.js"></script>
-  <script src="assets/js/plugins/jquery.nice-select.js"></script>
-  <script src="assets/js/plugins/parallax.min.js"></script>
-  <script src="assets/js/plugins/jquery.magnific-popup.min.js"></script>
-  <script src="assets/js/plugins/tippy.min.js"></script>
-  <script src="assets/js/plugins/ion.rangeSlider.min.js"></script>
-  <script src="assets/js/plugins/mailchimp-ajax.js"></script>
-  <script src="assets/js/plugins/jquery.counterup.js"></script>
+  <script src="~/assets/js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="~/assets/js/vendor/jquery-3.6.0.min.js"></script>
+  <script src="~/assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
+  <script src="~/assets/js/vendor/jquery.waypoints.js"></script>
+  <script src="~/assets/js/vendor/modernizr-3.11.2.min.js"></script>
+  <script src="~/assets/js/plugins/wow.min.js"></script>
+  <script src="~/assets/js/plugins/swiper-bundle.min.js"></script>
+  <script src="~/assets/js/plugins/jquery.nice-select.js"></script>
+  <script src="~/assets/js/plugins/parallax.min.js"></script>
+  <script src="~/assets/js/plugins/jquery.magnific-popup.min.js"></script>
+  <script src="~/assets/js/plugins/tippy.min.js"></script>
+  <script src="~/assets/js/plugins/ion.rangeSlider.min.js"></script>
+  <script src="~/assets/js/plugins/mailchimp-ajax.js"></script>
+  <script src="~/assets/js/plugins/jquery.counterup.js"></script>
 
-  <script src="assets/js/main.js"></script>
+  <script src="~/assets/js/main.js"></script>
 </body>
 
 </html>
